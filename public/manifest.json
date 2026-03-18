@@ -1,0 +1,16 @@
+{
+  "name": "SquishIt — Image Compressor",
+  "short_name": "SquishIt",
+  "description": "Free image compressor — 100% in your browser",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0D14",
+  "theme_color": "#6C63FF",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

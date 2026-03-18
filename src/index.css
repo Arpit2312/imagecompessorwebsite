@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+/* ============================================
+   SquishIt Design System — Custom CSS
+   ============================================ */
+
+@theme {
+  --color-primary: #6C63FF;
+  --color-secondary: #FF6584;
+  --color-bg-dark: #0D0D14;
+  --color-bg-card: #16161F;
+  --color-bg-card-hover: #1E1E2E;
+  --color-text-primary: #F0EFFF;
+  --color-text-muted: #8B8AA0;
+  --color-success: #4ADE80;
+  --color-border: rgba(108,99,255,0.2);
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+}
+
+/* Light mode overrides */
+html.light body {
+  background-color: #f8f9fc;
+  color: #1a1a2e;
+}
+
+html.light .bg-bg-dark {
+  background-color: #f8f9fc;
+}
+
+html.light .bg-bg-card\/60,
+html.light .bg-bg-card\/40,
+html.light .bg-bg-card {
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+html.light .bg-bg-card-hover {
+  background-color: #f0f0f8;
+}
+
+html.light .text-text-primary {
+  color: #1a1a2e;
+}
+
+html.light .text-text-muted {
+  color: #6b6b8a;
+}
+
+html.light .border-primary\/10,
+html.light .border-primary\/20 {
+  border-color: rgba(108, 99, 255, 0.15);
+}
+
+html.light .bg-bg-dark\/80 {
+  background-color: rgba(248, 249, 252, 0.85);
+}
+
+html.light .bg-bg-dark\/70 {
+  background-color: rgba(248, 249, 252, 0.75);
+}
+
+html.light .bg-bg-dark\/90 {
+  background-color: rgba(248, 249, 252, 0.92);
+}
+
+html.light .bg-bg-dark\/50 {
+  background-color: rgba(248, 249, 252, 0.55);
+}
+
+html.light .bg-bg-card\/95 {
+  background-color: rgba(255, 255, 255, 0.97);
+}
+
+html.light .bg-bg-card\/30 {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(108, 99, 255, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(108, 99, 255, 0.5);
+}
+
+/* Range slider styling */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #6C63FF;
+  cursor: pointer;
+  border: 2px solid #F0EFFF;
+  box-shadow: 0 0 8px rgba(108, 99, 255, 0.4);
+  transition: transform 0.15s ease;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #6C63FF;
+  cursor: pointer;
+  border: 2px solid #F0EFFF;
+  box-shadow: 0 0 8px rgba(108, 99, 255, 0.4);
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(108, 99, 255, 0.3);
+  color: #F0EFFF;
+}
+
+/* Focus outlines for accessibility */
+*:focus-visible {
+  outline: 2px solid #6C63FF;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(22, 22, 31, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(108, 99, 255, 0.1);
+}
+
+/* Animated gradient border */
+@keyframes gradient-rotate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient-border {
+  background-size: 200% 200%;
+  animation: gradient-rotate 3s ease infinite;
+}
+
+/* Pulse glow animation */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(108, 99, 255, 0.1); }
+  50% { box-shadow: 0 0 40px rgba(108, 99, 255, 0.25); }
+}
+
+.glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
